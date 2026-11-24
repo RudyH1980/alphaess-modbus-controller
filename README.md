@@ -117,7 +117,8 @@ you get the three switches plus the status sensor with price/SOC attributes.
 ```bash
 git clone <this-repo> alphaess-bridge && cd alphaess-bridge
 cp compose.example.yml docker-compose.yml
-# edit docker-compose.yml: inverter IP, HA token, your SOC + price sensor names
+# edit docker-compose.yml: inverter IP, your SOC + price sensor names
+echo 'HA_TOKEN_ALPHAESS_BRIDGE=<your long-lived token>' > .env && chmod 600 .env
 docker compose up -d --build
 docker compose logs -f
 ```
