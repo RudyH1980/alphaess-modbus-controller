@@ -23,7 +23,9 @@ services:
       - ALPHAESS_UNIT=85                  # AlphaESS default Modbus slave id
       # ── Home Assistant ──
       - HA_URL=http://127.0.0.1:8123
-      - HA_TOKEN=PUT_YOUR_LONG_LIVED_TOKEN_HERE
+      # Token per service, never inline: put HA_TOKEN_ALPHAESS_BRIDGE=<long-lived token>
+      # in a .env file next to docker-compose.yml (docker compose reads it automatically).
+      - HA_TOKEN=${HA_TOKEN_ALPHAESS_BRIDGE}
       - POLL_INTERVAL=60
       - HA_SOC_SENSOR=sensor.your_battery_soc          # battery State-of-Charge (%)
       # ── Zero-export (optional; toggle via input_boolean.alphaess_zero_export) ──
